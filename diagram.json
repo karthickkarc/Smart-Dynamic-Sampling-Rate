@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "author": "Smart Dynamic Sampling Rate",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -20,
+      "left": 260,
+      "attrs": {
+        "temperature": "36.8",
+        "humidity": "50"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 120,
+      "left": 260,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_hr",
+      "top": -60,
+      "left": -300,
+      "attrs": {
+        "value": "25"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_spo2",
+      "top": 50,
+      "left": -300,
+      "attrs": {
+        "value": "93"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_stress",
+      "top": 160,
+      "left": -300,
+      "attrs": {
+        "value": "20"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_g",
+      "top": 300,
+      "left": -250,
+      "attrs": {
+        "color": "limegreen"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_y",
+      "top": 300,
+      "left": -190,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r",
+      "top": 300,
+      "left": -130,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_g",
+      "top": 250,
+      "left": -255,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_y",
+      "top": 250,
+      "left": -195,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_r",
+      "top": 250,
+      "left": -135,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 290,
+      "left": -60,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:D4",
+      "green",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "oled1:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "oled1:SCL",
+      "esp:D22",
+      "purple",
+      []
+    ],
+    [
+      "pot_hr:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_hr:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_hr:SIG",
+      "esp:D34",
+      "orange",
+      []
+    ],
+    [
+      "pot_spo2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_spo2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_spo2:SIG",
+      "esp:D35",
+      "cyan",
+      []
+    ],
+    [
+      "pot_stress:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot_stress:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot_stress:SIG",
+      "esp:D32",
+      "gold",
+      []
+    ],
+    [
+      "esp:D25",
+      "r_g:1",
+      "green",
+      []
+    ],
+    [
+      "r_g:2",
+      "led_g:A",
+      "green",
+      []
+    ],
+    [
+      "led_g:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D26",
+      "r_y:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_y:2",
+      "led_y:A",
+      "yellow",
+      []
+    ],
+    [
+      "led_y:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D27",
+      "r_r:1",
+      "red",
+      []
+    ],
+    [
+      "r_r:2",
+      "led_r:A",
+      "red",
+      []
+    ],
+    [
+      "led_r:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D14",
+      "bz1:2",
+      "magenta",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
